@@ -1,0 +1,68 @@
+#include <stdio.h>
+#define MAX 100
+
+// Define the Stack
+struct Stack {
+    int items[MAX];
+    int top;
+};
+
+// Initialize the stack
+void init(struct Stack *s) {
+    s->top = -1;
+}
+
+// Check if the stack is full
+int isFull(struct Stack *s) {
+    return s->top == MAX - 1;
+}
+
+// Check if the stack is empty
+int isEmpty(struct Stack *s) {
+    return s->top == -1;
+}
+
+// Push an item onto the stack
+void push(struct Stack *s, int item) {
+    if (isFull(s)) {
+        printf("Stack is full! Cannot push %d\n", item);
+        return;
+    }
+    s->items[++(s->top)] = item;
+    printf("Pushed %d\n", item);
+}
+
+// Pop an item from the stack
+int pop(struct Stack *s) {
+    if (isEmpty(s)) {
+        printf("Stack is empty! Cannot pop\n");
+        return -1;
+    }
+    return s->items[(s->top)--];
+}
+
+// Peek at the top item
+int peek(struct Stack *s) {
+    if (isEmpty(s)) {
+        printf("Stack is empty! No top element\n");
+        return -1;
+    }
+    return s->items[s->top];
+}
+
+// Main function to demonstrate the stack
+int main() {
+    struct Stack s;
+    init(&s);
+
+    push(&s, 10);
+    push(&s, 20);
+    push(&s, 30);
+
+    printf("Top of stack: %d\n", peek(&s));
+
+    printf("Popped: %d\n", pop(&s));
+    printf("Top after pop: %d\n", peek(&s));
+
+    return 0;
+}
